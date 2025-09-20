@@ -1,0 +1,207 @@
+:root {
+  --brand: #2563eb;
+}
+body {
+  font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, 'Helvetica Neue', Arial;
+  background: linear-gradient(120deg, #f0f6ff 0%, #ede9fe 100%);
+  min-height: 100vh;
+  scroll-behavior: smooth;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.125rem 0.5rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  background-color: #eff6ff;
+  color: #2563eb;
+  border: 1px solid #bfdbfe;
+}
+.guide-section {
+  background: linear-gradient(to bottom right, #eff6ff, #ede9fe);
+  border: 1px solid #dbeafe;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+}
+.tip-card {
+  background: #fff;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid #bbf7d0;
+  box-shadow: 0 1px 2px 0 #0000000d;
+}
+.warning-card {
+  background: #fee2e2;
+  border: 1px solid #fecaca;
+  border-radius: 0.75rem;
+  padding: 1rem;
+}
+.accordion-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+.accordion-content.open {
+  max-height: 500px;
+}
+
+/* --- General motion/blur/animation improvements --- */
+
+/* Animate sections on scroll */
+.section-animate {
+  opacity: 0;
+  transform: translateY(40px) scale(0.98);
+  filter: blur(8px);
+  transition: 
+    opacity 0.7s cubic-bezier(.4,0,.2,1),
+    transform 0.7s cubic-bezier(.4,0,.2,1),
+    filter 0.7s cubic-bezier(.4,0,.2,1);
+  will-change: opacity, transform, filter;
+}
+.section-animate.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+}
+
+/* Quiz card motion & blur */
+.quiz-card, .bg-white {
+  transition: 
+    box-shadow 0.18s, 
+    transform 0.18s, 
+    filter 0.3s cubic-bezier(.4,0,.2,1);
+  will-change: box-shadow, transform, filter;
+}
+.quiz-card:hover, .quiz-card.active, .bg-white:hover {
+  box-shadow: 0 8px 32px 0 #2563eb22;
+  transform: scale(1.015);
+  /* Remove blur, keep brightness for pop effect */
+  filter: brightness(1.03);
+  border-color: var(--brand);
+}
+
+/* Quiz choice buttons with subtle glow */
+.rate {
+  transition: 
+    background 0.18s, 
+    color 0.18s, 
+    border 0.18s, 
+    transform 0.12s, 
+    box-shadow 0.18s;
+  border: 1.5px solid #e0e7ff;
+  background: #f8fafc;
+  color: #2563eb;
+  font-weight: 600;
+  min-width: 2.2rem;
+  min-height: 2.2rem;
+  box-shadow: none;
+}
+.rate.selected,
+.rate.bg-blue-600 {
+  background: #2563eb !important;
+  color: #fff !important;
+  border-color: #2563eb !important;
+  box-shadow: 0 0 0 4px #3b82f633, 0 2px 8px 0 #2563eb22;
+  /* Remove blur, keep brightness */
+  filter: brightness(1.08);
+}
+.rate:active {
+  transform: scale(0.96);
+}
+.rate:hover:not(.selected):not(.bg-blue-600) {
+  background: #dbeafe;
+  color: #1e40af;
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 2px #60a5fa33;
+}
+
+/* Remove colored backgrounds from aptitude quiz choices */
+.rate.bg-gray-200,
+.rate.bg-red-100,
+.rate.bg-yellow-100,
+.rate.bg-blue-100,
+.rate.bg-green-100,
+.rate.text-gray-700,
+.rate.text-red-700,
+.rate.text-yellow-800,
+.rate.text-blue-700,
+.rate.text-green-700,
+.rate.border-gray-300,
+.rate.border-red-300,
+.rate.border-yellow-300,
+.rate.border-blue-300,
+.rate.border-green-400 {
+  background: #f8fafc !important;
+  color: #000000 !important;
+  border-color: #e0e7ff !important;
+}
+
+/* Progress bar with blur */
+.quiz-progress-bar {
+  height: 10px;
+  background: #e0e7ff;
+  border-radius: 9999px;
+  overflow: hidden;
+  margin-bottom: 1rem;
+  filter: blur(0.5px);
+}
+.quiz-progress-bar-inner {
+  height: 100%;
+  background: linear-gradient(90deg, #2563eb, #22d3ee 80%);
+  border-radius: 9999px;
+  transition: width 0.3s cubic-bezier(.4,0,.2,1);
+  filter: blur(0.5px);
+}
+
+/* Animate result/college cards */
+#resultCards > div, #collegeList > div {
+  animation: fadeInUp 0.7s cubic-bezier(.4,0,.2,1);
+  will-change: opacity, transform;
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px) scale(0.98);}
+  to { opacity: 1; transform: translateY(0) scale(1);}
+}
+
+/* College card hover effect with no blur */
+#collegeList > div:hover {
+  box-shadow: 0 12px 32px 0 #2563eb22;
+  transform: translateY(-2px) scale(1.01);
+  border-color: var(--brand);
+  filter: brightness(1.04);
+}
+
+/* Modal blur background */
+#resourceModal {
+  backdrop-filter: blur(6px) saturate(1.2);
+  -webkit-backdrop-filter: blur(6px) saturate(1.2);
+  transition: background 0.3s;
+}
+
+/* Hide scrollbars for quiz container on mobile */
+#quizContainer {
+  scrollbar-width: thin;
+  scrollbar-color: #dbeafe #f0f6ff;
+}
+#quizContainer::-webkit-scrollbar {
+  height: 6px;
+  background: #f0f6ff;
+}
+#quizContainer::-webkit-scrollbar-thumb {
+  background: #dbeafe;
+  border-radius: 9999px;
+}
+
+/* Responsive improvements */
+@media (max-width: 600px) {
+  .quiz-card {
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem;
+  }
+  .rate {
+    min-width: 2rem;
+    min-height: 2rem;
+  }
+}
